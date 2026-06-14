@@ -1,0 +1,72 @@
+:root {
+  --bg: #0f1116;
+  --panel: #1a1d26;
+  --accent: #4f9cff;
+  --rec: #ff4f5e;
+  --text: #e6e8ee;
+  --muted: #8b90a0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 1.5rem;
+}
+
+header h1 { margin: 0 0 .25rem; font-size: 1.4rem; }
+
+.status {
+  margin: .25rem 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hint { color: var(--muted); font-size: .85rem; margin: .25rem 0; }
+
+code { color: var(--accent); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.panel h2 { margin: 0; font-size: 1rem; color: var(--muted); }
+
+video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+button.rec {
+  border: 0;
+  border-radius: 6px;
+  padding: .55rem .8rem;
+  font-size: .9rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+button.rec:hover:not(:disabled) { filter: brightness(1.1); }
+button.rec:disabled { opacity: .4; cursor: not-allowed; }
+button.rec.recording { background: var(--rec); }

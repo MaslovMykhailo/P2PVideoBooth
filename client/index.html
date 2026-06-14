@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2P Video Booth</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <h1>P2P Video Booth</h1>
+    <p class="status" id="status">connecting…</p>
+    <p class="hint">
+      Open this same URL in a second tab to connect a peer.
+      Room: <code id="roomLabel"></code>
+    </p>
+  </header>
+
+  <main class="grid">
+    <section class="panel">
+      <h2>Local</h2>
+      <video id="localVideo" autoplay muted playsinline></video>
+      <button class="rec" data-target="local">● Record local</button>
+    </section>
+
+    <section class="panel">
+      <h2>Remote</h2>
+      <video id="remoteVideo" autoplay playsinline></video>
+      <button class="rec" data-target="remote" disabled>● Record remote</button>
+    </section>
+
+    <section class="panel">
+      <h2>Playback (via MSE round-trip)</h2>
+      <video id="playbackVideo" controls playsinline></video>
+      <p class="hint" id="playbackHint">Record a clip to see it replayed here.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
